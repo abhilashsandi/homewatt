@@ -88,6 +88,11 @@ describe("AC-6 secrets", () => {
     const text = `fetch ${url} failed; POST /private_abc123XYZ on ha.test:9583; ${encodeURIComponent(url)} Bearer tok/en+1 ${encodeURIComponent("tok/en+1")}`;
     expect(redact(text)).not.toMatch(/private_abc123XYZ|ha\.test|tok/);
   });
+  it("leaves ordinary words alone when the host is one", () => {
+    const redact = createRedactor(["http://homeassistant:9583/private_abc123XYZ"]);
+    expect(redact("homeassistant.turn_off")).toBe("homeassistant.turn_off");
+    expect(redact("at homeassistant:9583/private_abc123XYZ")).not.toMatch(/9583|private/);
+  });
   it("uses no public env names", () => {
     expect(readFileSync("src/lib/config/env.ts", "utf8")).not.toMatch(/NEXT_PUBLIC_/);
   });

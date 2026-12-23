@@ -8,7 +8,9 @@ export function createRedactor(secrets: (string | undefined)[]): Redactor {
     const pieces = [secret];
     if (URL.canParse(secret)) {
       const url = new URL(secret);
-      pieces.push(url.href, url.host, url.hostname, url.pathname, ...url.pathname.split("/"), url.search.slice(1), url.username, url.password);
+      // Skip bare host names and short path parts: they may be ordinary words, such as "homeassistant".
+      const words = [url.hostname, ...url.pathname.split("/")].filter((w) => w.length >= 8 && /[^a-z]/i.test(w));
+      pieces.push(url.href, url.host, url.pathname, ...words, url.search.slice(1), url.username, url.password);
     }
     for (const piece of pieces) {
       if (piece.length < 4) continue;
