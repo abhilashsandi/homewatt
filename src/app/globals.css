@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light dark;
+  --paper: oklch(0.982 0.004 225);
+  --panel: oklch(0.955 0.008 225);
+  --rule: oklch(0.87 0.012 225);
+  --ink: oklch(0.24 0.025 245);
+  --muted: oklch(0.47 0.025 240);
+  --meter: oklch(0.56 0.1 222);
+  --accent: oklch(0.45 0.1 230);
+  --alert: oklch(0.6 0.17 42);
+  --alert-ink: oklch(0.48 0.15 38);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: oklch(0.19 0.018 245);
+    --panel: oklch(0.235 0.02 245);
+    --rule: oklch(0.34 0.022 245);
+    --ink: oklch(0.94 0.008 225);
+    --muted: oklch(0.73 0.018 230);
+    --meter: oklch(0.68 0.1 215);
+    --accent: oklch(0.8 0.09 215);
+    --alert: oklch(0.73 0.16 48);
+    --alert-ink: oklch(0.8 0.13 55);
+  }
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-panel: var(--panel);
+  --color-rule: var(--rule);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-meter: var(--meter);
+  --color-accent: var(--accent);
+  --color-alert: var(--alert);
+  --color-alert-ink: var(--alert-ink);
+  --font-sans: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", sans-serif;
+  --font-mono: "Cascadia Code", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+@layer base {
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 3px;
+  }
+
+  h1,
+  h2 {
+    text-wrap: balance;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

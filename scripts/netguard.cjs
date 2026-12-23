@@ -1,5 +1,5 @@
 // Blocks every connection outside localhost and records the attempt.
-// Loaded by the Vitest setup, and preloaded into the server during the e2e.
+// Used by the dry run, the Vitest setup and the e2e.
 const net = require("node:net");
 const fs = require("node:fs");
 
@@ -15,7 +15,7 @@ net.Socket.prototype.connect = function guardedConnect(...args) {
   if (options.path || LOCAL.has(host)) return originalConnect.apply(this, args);
   violations.push(host);
   if (process.env.NETGUARD_LOG) fs.appendFileSync(process.env.NETGUARD_LOG, `${host}\n`);
-  throw new Error(`Network access to ${host} is blocked in tests`);
+  throw new Error(`Network access to ${host} is blocked`);
 };
 
 module.exports = {

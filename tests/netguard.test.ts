@@ -1,6 +1,6 @@
 import net from "node:net";
 import { describe, expect, it } from "vitest";
-import guard from "./netguard.cjs";
+import guard from "../scripts/netguard.cjs";
 
 describe("AC-42 network guard", () => {
   it("blocks and records fetch to another host", async () => {

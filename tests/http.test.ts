@@ -62,6 +62,10 @@ describe("AC-41 launcher", () => {
     expect(launchPlan(["dev"], { npm_config_dry_run: "true" }).env.DRY_RUN).toBe("1");
     expect(launchPlan(["dev"], {}).env.DRY_RUN).toBeUndefined();
   });
+  it("loads the network guard in dry run only", () => {
+    expect(launchPlan(["dev"], { DRY_RUN: "1", NODE_OPTIONS: "--trace-warnings" }).env.NODE_OPTIONS).toMatch(/^--trace-warnings --require ".*\/scripts\/netguard\.cjs"$/);
+    expect(launchPlan(["dev"], {}).env.NODE_OPTIONS).toBeUndefined();
+  });
 });
 
 describe("AC-6 API errors", () => {
