@@ -5,7 +5,7 @@ import { createRedactor } from "@/lib/config/redact";
 import { ConfigError } from "@/lib/config/schema";
 import { DEMO_NOW, demoConnector, demoModel, seedDemoStore } from "@/lib/demo/demo";
 import { createTextModel } from "@/lib/llm/model";
-import { mcpConnector } from "@/lib/mcp/gateway";
+import { createGateway, mcpConnector } from "@/lib/mcp/gateway";
 import { fileStore, memoryStore, type Store } from "@/lib/store/store";
 import { createService, type Service } from "./service";
 
@@ -13,6 +13,11 @@ import { createService, type Service } from "./service";
 const shared = globalThis as typeof globalThis & { homewattStore?: Store };
 
 export const redactorFor = (env: RawEnv) => createRedactor([env.HA_MCP_URL, env.HA_MCP_TOKEN, env.GOOGLE_GENERATIVE_AI_API_KEY, env.ANTHROPIC_API_KEY]);
+
+export function gatewayFromEnv(raw: RawEnv) {
+  const env = readEnv(raw);
+  return createGateway({ connect: env.dryRun || !env.haMcpUrl ? demoConnector() : mcpConnector(env.haMcpUrl, env.haMcpToken), redact: redactorFor(raw) });
+}
 
 export function serviceFromEnv(raw: RawEnv, cwd: string): Service {
   const config = loadConfig(raw, cwd);

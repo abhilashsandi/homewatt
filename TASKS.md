@@ -14,6 +14,6 @@
 - [x] T12 Dry-run fixtures and report service (AC-20, AC-41)
 - [x] T13 API route and launcher (AC-6, AC-24, AC-40)
 - [x] T14 Report page (AC-35, AC-37, AC-38, AC-39)
-- [ ] T15 Discover and snapshot commands (AC-7, AC-20)
+- [x] T15 Discover and snapshot commands (AC-7, AC-20)
 - [ ] T16 Playwright e2e (AC-39, AC-41, AC-42)
 - [ ] T17 README, licence, CI, criteria coverage (AC-43, AC-44)

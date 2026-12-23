@@ -99,6 +99,14 @@ describe("AC-20 runtime snapshots", () => {
     expect(find(again, "game_console").hours).toBe(find(first, "game_console").hours);
     expect(kindsFor(await later.report({}), "game_console")).not.toContain("no-data");
   });
+  it("can be saved without building a report", async () => {
+    const { service, store } = demo({ model: null }, false);
+    const { week, saved } = await service.snapshot();
+    expect(week.start).toBe("2026-03-09");
+    expect(saved.map((s) => s.label)).toEqual(["Game console", "Heat pump", "Workshop fan"]);
+    expect(saved[2]?.snapshot).toEqual({ hours: 8, coverage: 1 });
+    expect(store.callsOn("2026-03-18")).toBe(0);
+  });
   it("never include the unfinished week", async () => {
     const saved: string[] = [];
     const store = memoryStore();
