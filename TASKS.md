@@ -3,7 +3,7 @@
 - [x] T1 Tooling: TypeScript strict, ESLint, Vitest, network guard (AC-1, AC-42)
 - [x] T2 Privacy check (AC-2)
 - [x] T3 Config schema, example, JSON Schema, env and redaction (AC-3, AC-4, AC-5, AC-6)
-- [ ] T4 Local calendar weeks (AC-22, AC-23, AC-24)
+- [x] T4 Local calendar weeks (AC-22, AC-23, AC-24)
 - [ ] T5 MCP gateway (AC-8, AC-9, AC-10, AC-11)
 - [ ] T6 Energy reader (AC-12, AC-13, AC-14, AC-15, AC-16)
 - [ ] T7 Runtime reader (AC-17, AC-18, AC-19)
