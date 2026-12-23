@@ -1,0 +1,85 @@
+{
+  "$schema": "./homewatt.config.schema.json",
+  "timezone": null,
+  "weekStartsOn": "monday",
+  "currency": "USD",
+  "pricePerKwh": null,
+  "topN": 5,
+  "spike": {
+    "baselineWeeks": 4,
+    "minBaselineWeeks": 3,
+    "ratio": 1.5,
+    "minDeltaKwh": 2,
+    "minDeltaHours": 3
+  },
+  "llm": { "maxOutputTokens": 1500, "maxCallsPerDay": 10, "timeoutMs": 60000 },
+  "devices": [
+    {
+      "id": "ev_charger",
+      "label": "EV charger",
+      "source": "energy",
+      "entityId": "sensor.demo_ev_charger_energy"
+    },
+    {
+      "id": "water_heater",
+      "label": "Water heater",
+      "source": "energy",
+      "entityId": "sensor.demo_water_heater_energy"
+    },
+    {
+      "id": "dishwasher",
+      "label": "Dishwasher",
+      "source": "energy",
+      "entityId": "sensor.demo_dishwasher_energy",
+      "previous": [
+        { "entityId": "sensor.demo_dishwasher_old_energy", "until": "2026-02-25T17:00:00Z" }
+      ]
+    },
+    {
+      "id": "greenhouse_heater",
+      "label": "Greenhouse heater",
+      "source": "energy",
+      "entityId": "sensor.demo_greenhouse_heater_energy",
+      "gaps": [
+        { "from": "2026-02-17", "to": "2026-02-19", "note": "Integration offline" }
+      ]
+    },
+    {
+      "id": "dehumidifier",
+      "label": "Dehumidifier",
+      "source": "energy",
+      "entityId": "sensor.demo_dehumidifier_energy_this_month"
+    },
+    {
+      "id": "aquarium",
+      "label": "Aquarium",
+      "source": "energy",
+      "entityId": "sensor.demo_aquarium_energy"
+    },
+    {
+      "id": "game_console",
+      "label": "Game console",
+      "source": "runtime",
+      "entityId": "switch.demo_game_console",
+      "activeStates": ["on"],
+      "watts": 150
+    },
+    {
+      "id": "heat_pump",
+      "label": "Heat pump",
+      "source": "runtime",
+      "entityId": "climate.demo_heat_pump",
+      "attribute": "hvac_action",
+      "activeStates": ["heating", "cooling"],
+      "watts": null
+    },
+    {
+      "id": "workshop_fan",
+      "label": "Workshop fan",
+      "source": "runtime",
+      "entityId": "fan.demo_workshop",
+      "activeStates": ["on"],
+      "watts": null
+    }
+  ]
+}
