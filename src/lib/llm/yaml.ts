@@ -58,7 +58,8 @@ function firstProblem(checks: (() => string | null)[]): string | null {
   return null;
 }
 
-/** Puts real entity IDs in place of placeholders. Works on parsed values, so an ID cannot change the structure. */
+/** Home Assistant reads YAML 1.1, where a bare `on` is a boolean, so the output is written for 1.1.
+ * Puts real entity IDs in place of placeholders. Works on parsed values, so an ID cannot change the structure. */
 export function fillYaml(yaml: string, entities: ReadonlyMap<string, string>): string {
   const fill = (value: unknown): unknown => {
     if (typeof value === "string") return value.replace(PLACEHOLDER, (whole, name: string) => entities.get(name) ?? whole);
@@ -66,5 +67,5 @@ export function fillYaml(yaml: string, entities: ReadonlyMap<string, string>): s
     if (isNode(value)) return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, fill(v)]));
     return value;
   };
-  return stringify(fill(parseYaml(yaml)), { lineWidth: 0 });
+  return stringify(fill(parseYaml(yaml)), { lineWidth: 0, version: "1.1" });
 }

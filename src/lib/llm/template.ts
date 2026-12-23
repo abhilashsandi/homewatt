@@ -55,7 +55,7 @@ export function templateNarrative(facts: Facts): Reply {
 
   const summary = [
     `This report covers ${facts.devicesReporting} of ${devices(facts.devicesConfigured)}.`,
-    top.length ? `Together the tracked devices used ${facts.trackedKwh} kWh${"trackedCost" in facts ? `, about ${facts.trackedCost?.toFixed(2)} ${facts.currency}` : ""}.` : "None of them reported energy in kWh.",
+    top.length ? `The ${devices(facts.devicesWithKwh)} with energy readings used ${facts.trackedKwh} kWh${"trackedCost" in facts ? `, about ${facts.trackedCost?.toFixed(2)} ${facts.currency}` : ""}.` : "None of them reported energy in kWh.",
     first && `${first.label} came first with ${amount(first)}${first.estimated ? " (an estimate)" : ""}.`,
     lead && `${lead.label} stood out at ${amount(lead)}, against a usual ${usual(lead)}.`,
     missing.length > 0 && "Some data may be missing, so see the data notes below.",

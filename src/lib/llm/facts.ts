@@ -31,6 +31,7 @@ export function buildFacts(a: Analysis, week: WeekRange, currency: string) {
     devicesConfigured: a.coverage.configured,
     devicesReporting: a.coverage.reporting,
     devicesComplete: a.coverage.complete,
+    devicesWithKwh: a.top.length + a.others.count,
     trackedKwh: round(a.trackedKwh, 1),
     ...(a.trackedCost !== null && { trackedCost: round(a.trackedCost, 2), currency }),
     topConsumers: a.top.map((d) => ({ factId: `top:${d.id}`, ...measured(d), ...(a.trackedKwh > 0 && { sharePercent: Math.round(((d.value ?? 0) / a.trackedKwh) * 100) }) })),

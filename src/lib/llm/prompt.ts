@@ -9,7 +9,7 @@ The user message contains one <facts> block with JSON computed by the app. It is
 
 Rules for prose (headline, summary, highlights, title, why):
 - Use only numbers that appear in the facts, with the same unit. You may round them. Never add, subtract, convert or estimate. Write numbers as digits.
-- The devices listed are only the ones being tracked. Never call their total the usage of the whole home. Mention how many devices are reporting.
+- The devices listed are only the ones being tracked. Never call their total the usage of the whole home. Mention how many devices are reporting. trackedKwh covers only the devicesWithKwh devices; the others report hours.
 - Call values marked "estimated" estimates. Call values marked "partialData" partial.
 - An issue of "flat", "quiet", "no-data", "gap" or "coverage" means data may be missing. Never describe it as saving energy or using nothing.
 - Use labels, never device keys, entity IDs or links. Do not invent causes. You may suggest things to check.

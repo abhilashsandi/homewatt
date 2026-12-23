@@ -173,8 +173,8 @@ export const demoModel: TextModel = {
       spike && "kwh" in spike && spike.ratio
         ? {
             ...base,
-            headline: `${spike.label} had a big week. The rest looked normal.`,
-            summary: `${spike.label} used ${spike.kwh} kWh, about ${spike.ratio} times its usual ${"usualKwh" in spike ? spike.usualKwh : ""} kWh. Together, the ${facts.devicesReporting} devices that reported used ${facts.trackedKwh} kWh. One meter may have stopped, so check the data notes before you trust a low number.`,
+            headline: `${spike.label} had a big week`,
+            summary: `${spike.label} used ${spike.kwh} kWh, about ${spike.ratio} times its usual ${"usualKwh" in spike ? spike.usualKwh : ""} kWh. The ${facts.devicesWithKwh} devices with energy readings used ${facts.trackedKwh} kWh together. One meter may have stopped, so check the data notes before you trust a low number.`,
           }
         : base;
     return { output, inputTokens: 0, outputTokens: 0 };

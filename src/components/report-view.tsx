@@ -93,7 +93,7 @@ export function ReportView({ report }: { report: Report }) {
           <DeviceBars devices={report.top} currency={report.currency} />
           {report.others.count > 0 && (
             <p className="mt-5 text-sm text-muted">
-              {report.others.count} more {report.others.count === 1 ? "device" : "devices"} used {amount(report.others.kwh, "kwh")} together.
+              {report.others.count} more {report.others.count === 1 ? "device" : "devices"} used {amount(report.others.kwh, "kwh")}{report.others.count > 1 && " together"}.
             </p>
           )}
         </Section>

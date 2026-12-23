@@ -139,6 +139,22 @@ describe("AC-34 suggested YAML", () => {
   });
 });
 
+describe("AC-34 YAML for Home Assistant", () => {
+  it("quotes values that YAML 1.1 would read as booleans or numbers", () => {
+    const yaml = "alias: x\ntriggers:\n  - trigger: state\n    entity_id: <pump>\n    to: on\n  - trigger: time\n    at: 10:00:00\nactions:\n  - action: notify.notify\n";
+    const filled = fillYaml(yaml, new Map([["pump", "switch.demo_pump"]]));
+    expect(filled).toMatch(/to: "on"/);
+    expect(filled).toMatch(/at: "10:00:00"/);
+  });
+});
+
+describe("AC-25 energy totals in words", () => {
+  it("count only the devices that report kWh", () => {
+    expect(facts).toMatchObject({ devicesReporting: 2, devicesWithKwh: 1 });
+    expect(templateNarrative(facts).summary).toMatch(/1 device with energy readings used 61\.4 kWh/);
+  });
+});
+
 describe("AC-33 template report", () => {
   it.each([
     ["a spike and a flat meter", analysis()],
