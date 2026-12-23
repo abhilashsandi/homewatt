@@ -1,5 +1,10 @@
+import { spawnSync } from "node:child_process";
+import { mkdtempSync, readFileSync } from "node:fs";
 import net from "node:net";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { launchPlan } from "../scripts/launch-plan.mjs";
 import guard from "../scripts/netguard.cjs";
 
 describe("AC-42 network guard", () => {
@@ -22,5 +27,13 @@ describe("AC-42 network guard", () => {
     });
     server.close();
     expect(guard.takeViolations()).toEqual([]);
+  });
+
+  it("is active in every process the dry run starts, and logs what it blocks", () => {
+    const log = join(mkdtempSync(join(tmpdir(), "hw-guard-")), "log");
+    const { env } = launchPlan(["start", "--dry-run"], { ...process.env, NETGUARD_LOG: log });
+    const child = spawnSync(process.execPath, ["-e", "fetch('http://example.com/').then(() => process.exit(0), () => process.exit(7))"], { env: env as NodeJS.ProcessEnv });
+    expect(child.status).toBe(7);
+    expect(readFileSync(log, "utf8")).toContain("example.com");
   });
 });

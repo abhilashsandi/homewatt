@@ -28,6 +28,19 @@
 - **Dry run always uses the example config** and an in-memory store, because its fixtures only exist for the demo devices.
 - **The privacy test matches labels as whole words in any case.** Demo appliances are therefore deliberately a little unusual. If a common label collides with documentation wording, change the wording.
 
+- **Dry run blocks the network at process level.** The launcher preloads `scripts/netguard.cjs`, which also stops the Next.js dev server's own version lookup. In a normal run that lookup to the npm registry still happens under `npm run dev`, but not under `npm run start`.
+- **`agentRules` and `agentUpgrade` are off** in `next.config.ts`, so `next dev` does not write an `AGENTS.md` into the repository.
+- **Playwright is pinned** to an exact version so its browser build stays predictable.
+
+## Security
+
+- **The API checks host and origin**, because a web page can try to reach a local server. `HOMEWATT_ALLOWED_HOSTS` adds host names for people who put a login in front of it.
+- **Suggested actions come from a short list** (notifications and simple device actions). Anything else is rejected, even though it is only text.
+- **Copied YAML is written for YAML 1.1**, which Home Assistant uses, so `on` and `10:00:00` stay text.
+- **The number check does not know which device a number belongs to.** It checks value and unit. The tables always show the computed numbers.
+
 ## Test corrections
+
+- `e2e/report.spec.ts` (keyboard): the list moves focus just after the arrow key, so the test now waits for the option to be focused before pressing Enter.
 
 - `tests/words.test.ts` (literal entities in YAML): the first version put a `{{ ... }}` template at the start of an unquoted value, which is invalid YAML and never reached the entity check. The expression now sits inside the sentence, and the expectation is unchanged.
