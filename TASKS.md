@@ -9,7 +9,7 @@
 - [x] T7 Runtime reader (AC-17, AC-18, AC-19)
 - [x] T8 Local store (AC-20, AC-36)
 - [x] T9 Analysis (AC-21, AC-23, AC-25, AC-26, AC-27, AC-28, AC-29)
-- [ ] T10 Facts, prompt, number and YAML checks, template (AC-29, AC-31, AC-32, AC-34)
+- [x] T10 Facts, prompt, number and YAML checks, template (AC-29, AC-31, AC-32, AC-34)
 - [ ] T11 Model provider and narration (AC-30, AC-32, AC-33, AC-36)
 - [ ] T12 Dry-run fixtures and report service (AC-20, AC-41)
 - [ ] T13 API route and launcher (AC-6, AC-24, AC-40)

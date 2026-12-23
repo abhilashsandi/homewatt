@@ -27,3 +27,7 @@
 
 - **Dry run always uses the example config** and an in-memory store, because its fixtures only exist for the demo devices.
 - **The privacy test matches labels as whole words in any case.** Demo appliances are therefore deliberately a little unusual. If a common label collides with documentation wording, change the wording.
+
+## Test corrections
+
+- `tests/words.test.ts` (literal entities in YAML): the first version put a `{{ ... }}` template at the start of an unquoted value, which is invalid YAML and never reached the entity check. The expression now sits inside the sentence, and the expectation is unchanged.
