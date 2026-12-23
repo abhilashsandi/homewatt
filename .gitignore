@@ -1,0 +1,17 @@
+# Private: never commit these
+homewatt.config.local.json
+.env*
+!.env.example
+/.data
+
+# Build output and tooling
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+coverage/
+test-results/
+playwright-report/
+*.log
+.DS_Store
