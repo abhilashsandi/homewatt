@@ -5,7 +5,7 @@
 - [x] T3 Config schema, example, JSON Schema, env and redaction (AC-3, AC-4, AC-5, AC-6)
 - [x] T4 Local calendar weeks (AC-22, AC-23, AC-24)
 - [x] T5 MCP gateway (AC-8, AC-9, AC-10, AC-11)
-- [ ] T6 Energy reader (AC-12, AC-13, AC-14, AC-15, AC-16)
+- [x] T6 Energy reader (AC-12, AC-13, AC-14, AC-15, AC-16)
 - [ ] T7 Runtime reader (AC-17, AC-18, AC-19)
 - [ ] T8 Local store (AC-20, AC-36)
 - [ ] T9 Analysis (AC-21, AC-23, AC-25, AC-26, AC-27, AC-28, AC-29)
